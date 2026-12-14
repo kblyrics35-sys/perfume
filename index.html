@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOWBEZOW | Luxury Perfume Commerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #0B0A09;
+      --charcoal: #151311;
+      --gold: #D4AF37;
+      --champagne: #F3E5AB;
+      --antique-gold: #AA822C;
+    }
+    body {
+      background-color: var(--obsidian);
+      color: #F5F2EB;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding-bottom: 85px;
+    }
+    .brand-font {
+      font-family: 'Cinzel', serif;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #99731E 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 60%, #B48A28 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .luxury-card {
+      background: linear-gradient(180deg, #191613 0%, #100E0C 100%);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .luxury-input {
+      background-color: #12100E;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #F5F2EB;
+    }
+    .luxury-input:focus {
+      outline: none;
+      border-color: #D4AF37;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    .hidden-section { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- AUTHENTICATION SCREEN -->
+  <div id="authScreen" class="min-h-screen flex flex-col justify-center items-center px-5 py-10">
+    <div class="w-full max-w-md luxury-card rounded-2xl p-7">
+      <!-- Brand Logo (Tap 5 times for secret Admin access) -->
+      <div id="brandLogoTrigger" class="flex flex-col items-center text-center mb-6 cursor-pointer select-none">
+        <div class="w-20 h-20 rounded-full gold-gradient p-0.5 mb-3 shadow-lg">
+          <div class="w-full h-full rounded-full bg-[#0B0A09] flex items-center justify-center">
+            <svg class="w-10 h-10 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-4 0v3m2-3v3M7 9h10l1 11a2 2 0 01-2 2H8a2 2 0 01-2-2L7 9z" />
+              <circle cx="12" cy="14" r="2.2" />
+            </svg>
+          </div>
+        </div>
+        <h1 id="authBrandName" class="brand-font text-2xl font-bold gold-text tracking-wider">ZOWBEZOW</h1>
+        <p class="text-xs text-[#C7B996] mt-1">Exclusive Perfume Commerce & VIP Rewards</p>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="grid grid-cols-2 gap-2 bg-[#0D0B0A] p-1 rounded-xl border border-[#D4AF37]/20 mb-6">
+        <button id="tabLogin" onclick="switchAuthTab('login')" class="py-2.5 rounded-lg text-sm font-semibold gold-gradient text-[#0B0A09]">Login</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" class="py-2.5 rounded-lg text-sm font-semibold text-[#C7B996]">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-[#D4AF37] mb-1">Username or Phone Number</label>
+          <input id="loginIdentifier" type="text" required placeholder="e.g. jessica or 0911..." class="w-full px-4 py-3 rounded-xl luxury-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#D4AF37] mb-1">Password (6 Digits Only)</label>
+          <input id="loginPassword" type="password" inputmode="numeric" required placeholder="••••••" class="w-full px-4 py-3 rounded-xl luxury-input text-sm" />
+        </div>
+        <p id="loginError" class="text-xs text-red-400 hidden"></p>
+        <button type="submit" class="w-full py-3.5 rounded-xl gold-gradient text-[#0B0A09] font-bold text-sm tracking-wide shadow-lg">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4 hidden-section">
+        <div>
+          <label class="block text-xs text-[#D4AF37] mb-1">Username (Min 6 lowercase letters only, no capitals)</label>
+          <input id="regUsername" type="text" required placeholder="e.g. jessica" class="w-full px-4 py-3 rounded-xl luxury-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#D4AF37] mb-1">Phone Number</label>
+          <input id="regPhone" type="tel" required placeholder="09..." class="w-full px-4 py-3 rounded-xl luxury-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#D4AF37] mb-1">Password (Min 6 digits only)</label>
+          <input id="regPassword" type="password" inputmode="numeric" required placeholder="e.g. 123456" class="w-full px-4 py-3 rounded-xl luxury-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#D4AF37] mb-1">Referral Code (Optional)</label>
+          <input id="regReferCode" type="text" placeholder="Enter invite code if you have one" class="w-full px-4 py-3 rounded-xl luxury-input text-sm" />
+        </div>
+        <p id="regError" class="text-xs text-red-400 hidden"></p>
+        <button type="submit" class="w-full py-3.5 rounded-xl gold-gradient text-[#0B0A09] font-bold text-sm tracking-wide shadow-lg">Create Account (+50 ETB Bonus)</button>
+      </form>
+
+      <!-- Secret Admin Login Box -->
+      <div id="adminLoginBox" class="mt-6 pt-5 border-t border-[#D4AF37]/20 hidden-section">
+        <p class="text-xs font-bold text-[#D4AF37] mb-2">🔐 Owner / Admin Access</p>
+        <div class="flex gap-2">
+          <input id="adminPassInput" type="password" placeholder="Enter Admin Password" class="flex-1 px-3 py-2 rounded-lg luxury-input text-sm" />
+          <button onclick="handleAdminLogin()" class="px-4 py-2 rounded-lg gold-gradient text-[#0B0A09] font-bold text-xs">Enter</button>
+        </div>
+        <p id="adminLoginError" class="text-xs text-red-400 mt-1 hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CUSTOMER APP -->
+  <div id="mainApp" class="hidden-section max-w-xl mx-auto">
+    <!-- Top Header with Pop-up Deposit Button -->
+    <header class="sticky top-0 z-30 bg-[#0B0A09]/95 backdrop-blur-md border-b border-[#D4AF37]/25 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full gold-gradient p-0.5">
+          <div id="headerLogoInitial" class="w-full h-full rounded-full bg-[#0B0A09] flex items-center justify-center text-[#D4AF37] font-bold text-sm">Z</div>
+        </div>
+        <div>
+          <h2 id="headerBrandName" class="brand-font text-sm font-bold gold-text">ZOWBEZOW</h2>
+          <p class="text-[11px] text-[#B8A988]">Hello, <span id="headerUsername" class="text-white font-semibold"></span></p>
+        </div>
+      </div>
+
+      <!-- Top Pop-up Deposit CTA -->
+      <button onclick="openDepositModal()" class="animate-pulse px-4 py-2 rounded-full gold-gradient text-[#0B0A09] font-bold text-xs shadow-md flex items-center gap-1.5">
+        <span>+ Deposit</span>
+      </button>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="secHome" class="p-4 space-y-5">
+      <!-- Welcome Banner -->
+      <div class="luxury-card rounded-2xl p-5 relative overflow-hidden">
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-[11px] uppercase tracking-widest text-[#D4AF37]">Welcome to Luxury</span>
+            <h3 class="text-lg font-bold text-white mt-1">Welcome to <span id="welcomeBrandSpan">ZOWBEZOW</span>!</h3>
+            <p class="text-xs text-[#C7B996] mt-1 leading-relaxed">Purchase luxury VIP perfumes and collect reliable daily sales rewards straight to your wallet.</p>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-[#D4AF37]/20 grid grid-cols-2 gap-3">
+          <div class="bg-[#0E0C0A] p-3 rounded-xl border border-[#D4AF37]/15">
+            <p class="text-[11px] text-[#A89878]">Wallet Balance</p>
+            <p class="text-lg font-bold gold-text mt-0.5"><span id="homeBalance">50</span> ETB</p>
+          </div>
+          <div class="bg-[#0E0C0A] p-3 rounded-xl border border-[#D4AF37]/15">
+            <p class="text-[11px] text-[#A89878]">Daily Reward</p>
+            <p class="text-lg font-bold text-emerald-400 mt-0.5"><span id="homeDailyReward">0</span> ETB</p>
+          </div>
+        </div>
+
+        <div class="mt-4 flex gap-2">
+          <button onclick="openDepositModal()" class="flex-1 py-2.5 rounded-xl gold-gradient text-[#0B0A09] font-bold text-xs">Deposit Funds</button>
+          <button onclick="switchTab('withdraw')" class="flex-1 py-2.5 rounded-xl border border-[#D4AF37] text-[#D4AF37] font-bold text-xs">Withdraw Funds</button>
+        </div>
+      </div>
+
+      <!-- Telegram Channel Invite Card -->
+      <div class="luxury-card rounded-2xl p-4 flex items-center justify-between gap-3 border-[#D4AF37]/40">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37]">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.11.17.26.18.37.02.08.02.24 0 .34z"/></svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-white">Official Telegram Channel</h4>
+            <p class="text-xs text-[#C7B996]">Join our channel for VIP updates & daily bonuses</p>
+          </div>
+        </div>
+        <a href="https://t.me/perfume_supp" target="_blank" class="px-3.5 py-2 rounded-xl gold-gradient text-[#0B0A09] font-bold text-xs whitespace-nowrap">Join Channel</a>
+      </div>
+
+      <!-- Daily Claim Section -->
+      <div class="luxury-card rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <h4 class="text-sm font-bold text-[#F3E5AB]">Collect Today's Sales Profit</h4>
+          <p class="text-xs text-[#A89878] mt-0.5">Claim your daily earnings based on your active VIP perfumes</p>
+        </div>
+        <button onclick="claimDailyReward()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow">Claim Profit</button>
+      </div>
+
+      <!-- Featured VIP Preview -->
+      <div>
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="text-sm font-bold gold-text">Featured VIP Perfumes</h3>
+          <button onclick="switchTab('market')" class="text-xs text-[#D4AF37] underline">View All →</button>
+        </div>
+        <div id="homeFeaturedList" class="grid grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- MARKET SECTION -->
+    <section id="secMarket" class="p-4 space-y-4 hidden-section">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="text-lg font-bold gold-text">Perfume Market (VIP)</h3>
+          <p class="text-xs text-[#B8A988]">Select a VIP fragrance to earn daily sales rewards</p>
+        </div>
+        <span class="text-xs bg-[#1C1814] border border-[#D4AF37]/30 px-3 py-1.5 rounded-lg text-[#F3E5AB]">Balance: <b id="marketBalance">50</b> ETB</span>
+      </div>
+      <div id="marketProductsList" class="space-y-4"></div>
+    </section>
+
+    <!-- REFER SECTION -->
+    <section id="secRefer" class="p-4 space-y-4 hidden-section">
+      <div class="luxury-card rounded-2xl p-5 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-full gold-gradient flex items-center justify-center text-[#0B0A09] font-extrabold text-xl">🎁</div>
+        <h3 class="text-lg font-bold gold-text">Invite Friends & Earn Commission</h3>
+        <p class="text-xs text-[#C7B996] leading-relaxed">Share your personal referral code with friends. When they register and invest, you receive extra rewards.</p>
+        <div class="bg-[#0D0B0A] p-3.5 rounded-xl border border-[#D4AF37]/30">
+          <p class="text-[11px] text-[#A89878]">Your Referral Code</p>
+          <p id="userReferCode" class="text-base font-bold text-[#F3E5AB] tracking-widest mt-1">---</p>
+        </div>
+        <button onclick="copyReferral()" class="w-full py-3 rounded-xl gold-gradient text-[#0B0A09] font-bold text-xs">Copy Referral Code</button>
+      </div>
+    </section>
+
+    <!-- WITHDRAW SECTION -->
+    <section id="secWithdraw" class="p-4 space-y-4 hidden-section">
+      <div class="luxury-card rounded-2xl p-5 space-y-4">
+        <h3 class="text-lg font-bold gold-text">Withdraw Funds</h3>
+        <div class="bg-[#0D0B0A] p-3.5 rounded-xl border border-[#D4AF37]/25 space-y-1">
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-[#C7B996]">Total Wallet Balance:</span>
+            <span class="text-base font-bold text-emerald-400"><span id="withdrawBalance">50</span> ETB</span>
+          </div>
+          <p class="text-[11px] text-amber-300/90">Note: Minimum withdrawal is <b>200 ETB</b>, and a minimum reserve of <b>100 ETB</b> must remain in your wallet (you cannot withdraw your entire balance).</p>
+        </div>
+        <form onsubmit="handleWithdraw(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs text-[#D4AF37] mb-1">Payment Method (Bank / Telebirr)</label>
+            <select id="wdMethod" class="w-full px-3.5 py-3 rounded-xl luxury-input text-sm">
+              <option value="Telebirr">Telebirr</option>
+              <option value="CBE">Commercial Bank of Ethiopia (CBE)</option>
+              <option value="Ahadu Bank">Ahadu Bank</option>
+              <option value="Awash Bank">Awash Bank</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-[#D4AF37] mb-1">Account Number or Phone Number</label>
+            <input id="wdAccount" type="text" required placeholder="09... or 1000..." class="w-full px-3.5 py-3 rounded-xl luxury-input text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#D4AF37] mb-1">Account Holder Full Name</label>
+            <input id="wdFullName" type="text" required placeholder="Enter full name" class="w-full px-3.5 py-3 rounded-xl luxury-input text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#D4AF37] mb-1">Withdrawal Amount (Min 200 ETB)</label>
+            <input id="wdAmount" type="number" min="200" required placeholder="e.g. 200" class="w-full px-3.5 py-3 rounded-xl luxury-input text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl gold-gradient text-[#0B0A09] font-bold text-sm">Submit Withdrawal Request</button>
+        </form>
+      </div>
+
+      <div class="luxury-card rounded-2xl p-4">
+        <h4 class="text-sm font-bold text-[#F3E5AB] mb-2">Withdrawal History</h4>
+        <div id="userWithdrawHistory" class="space-y-2 text-xs text-[#C7B996]"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE SECTION -->
+    <section id="secProfile" class="p-4 space-y-4 hidden-section">
+      <div class="luxury-card rounded-2xl p-5 space-y-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-full gold-gradient flex items-center justify-center text-[#0B0A09] font-extrabold text-xl" id="profAvatar">U</div>
+          <div>
+            <h3 class="text-base font-bold text-white" id="profUsername">username</h3>
+            <p class="text-xs text-[#C7B996]" id="profPhone">09...</p>
+            <span class="inline-block mt-1 text-[10px] px-2.5 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/40">VIP Member</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="bg-[#0D0B0A] p-3 rounded-xl border border-[#D4AF37]/20">
+            <p class="text-[11px] text-[#A89878]">Total Wallet Balance</p>
+            <p class="text-base font-bold gold-text"><span id="profBalance">50</span> ETB</p>
+          </div>
+          <div class="bg-[#0D0B0A] p-3 rounded-xl border border-[#D4AF37]/20">
+            <p class="text-[11px] text-[#A89878]">Active VIP Perfumes</p>
+            <p class="text-base font-bold text-white"><span id="profActiveCount">0</span></p>
+          </div>
+        </div>
+
+        <!-- Telegram Channel Link -->
+        <a href="https://t.me/perfume_supp" target="_blank" class="block w-full py-3 px-4 rounded-xl bg-[#1C1814] border border-[#D4AF37]/40 text-center text-xs font-bold text-[#F3E5AB]">
+          📢 Join Official Telegram Channel (@perfume_supp)
+        </a>
+
+        <!-- Direct Help / Customer Support -->
+        <a href="https://t.me/Perfume_suppor" target="_blank" class="block w-full py-3 px-4 rounded-xl bg-emerald-900/30 border border-emerald-500/40 text-center text-xs font-bold text-emerald-300">
+          💬 Customer Support / Help (@Perfume_suppor)
+        </a>
+
+        <button onclick="logoutUser()" class="w-full py-3 rounded-xl bg-red-950/60 border border-red-500/40 text-red-300 font-bold text-xs">Logout</button>
+      </div>
+    </section>
+
+    <!-- Floating Help Button -->
+    <a href="https://t.me/Perfume_suppor" target="_blank" title="Customer Support" class="fixed bottom-20 right-4 z-40 px-3.5 py-2.5 rounded-full gold-gradient text-[#0B0A09] font-bold text-xs shadow-xl flex items-center gap-1.5 border border-white/20">
+      <span>💬 Help / Support</span>
+    </a>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#0E0C0A]/95 backdrop-blur-md border-t border-[#D4AF37]/30 max-w-xl mx-auto">
+      <div class="grid grid-cols-5 py-2 text-[11px]">
+        <button onclick="switchTab('home')" id="navHome" class="flex flex-col items-center gap-1 text-[#D4AF37] font-bold">
+          <span>🏠</span><span>Home</span>
+        </button>
+        <button onclick="switchTab('market')" id="navMarket" class="flex flex-col items-center gap-1 text-[#9E8F72]">
+          <span>🧴</span><span>Market</span>
+        </button>
+        <button onclick="switchTab('refer')" id="navRefer" class="flex flex-col items-center gap-1 text-[#9E8F72]">
+          <span>🎁</span><span>Refer</span>
+        </button>
+        <button onclick="switchTab('withdraw')" id="navWithdraw" class="flex flex-col items-center gap-1 text-[#9E8F72]">
+          <span>💳</span><span>Withdraw</span>
+        </button>
+        <button onclick="switchTab('profile')" id="navProfile" class="flex flex-col items-center gap-1 text-[#9E8F72]">
+          <span>👤</span><span>Profile</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- FIRST-LOGIN CHANNEL JOIN & SKIP POPUP MODAL -->
+  <div id="channelJoinModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-5 hidden-section">
+    <div class="w-full max-w-sm luxury-card rounded-2xl p-6 text-center space-y-4 border-[#D4AF37]/50">
+      <div class="w-16 h-16 mx-auto rounded-full gold-gradient flex items-center justify-center text-[#0B0A09] shadow-lg">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.11.17.26.18.37.02.08.02.24 0 .34z"/></svg>
+      </div>
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold mb-2">🎁 50 ETB Welcome Bonus Added!</span>
+        <h3 class="text-lg font-bold gold-text">Join Our Official Channel</h3>
+        <p class="text-xs text-[#C7B996] mt-1.5 leading-relaxed">Stay connected with <b id="popupBrandName">ZOWBEZOW</b> for payment proofs, new VIP launches, and exclusive rewards.</p>
+      </div>
+      <div class="space-y-2.5 pt-2">
+        <a href="https://t.me/perfume_supp" target="_blank" onclick="closeChannelModal()" class="block w-full py-3 rounded-xl gold-gradient text-[#0B0A09] font-bold text-sm shadow-lg">
+          Join Channel Now
+        </a>
+        <button onclick="closeChannelModal()" class="w-full py-2.5 rounded-xl border border-[#D4AF37]/30 text-[#C7B996] hover:text-white text-xs font-semibold">
+          Skip for Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEPOSIT POP-UP MODAL -->
+  <div id="depositModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden-section">
+    <div class="w-full max-w-md luxury-card rounded-2xl p-5 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex justify-between items-center border-b border-[#D4AF37]/20 pb-3">
+        <h3 class="text-base font-bold gold-text">Deposit Funds</h3>
+        <button onclick="closeDepositModal()" class="text-[#C7B996] text-lg font-bold">✕</button>
+      </div>
+
+      <!-- Company Payment Account Info -->
+      <div class="bg-[#0D0B0A] p-3.5 rounded-xl border border-[#D4AF37]/35 space-y-1">
+        <p class="text-[11px] text-[#D4AF37] font-bold">Official Payment Account:</p>
+        <p id="displayPaymentAccount" class="text-sm font-bold text-white">Telebirr: 0911000000 (ZOWBEZOW)</p>
+        <p class="text-[11px] text-[#A89878]">Transfer your selected amount first, then paste the transaction SMS or upload a payment screenshot below.</p>
+      </div>
+
+      <!-- Amount Selection -->
+      <div>
+        <label class="block text-xs text-[#D4AF37] mb-2">Select Deposit Amount:</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="selectDepositAmount(300)" class="dep-amt-btn py-2.5 rounded-xl border border-[#D4AF37]/40 text-sm font-bold text-white hover:border-[#D4AF37]" data-amt="300">300 ETB</button>
+          <button type="button" onclick="selectDepositAmount(700)" class="dep-amt-btn py-2.5 rounded-xl border border-[#D4AF37]/40 text-sm font-bold text-white hover:border-[#D4AF37]" data-amt="700">700 ETB</button>
+          <button type="button" onclick="selectDepositAmount(1000)" class="dep-amt-btn py-2.5 rounded-xl border border-[#D4AF37]/40 text-sm font-bold text-white hover:border-[#D4AF37]" data-amt="1000">1,000 ETB</button>
+          <button type="button" onclick="selectDepositAmount(2000)" class="dep-amt-btn py-2.5 rounded-xl border border-[#D4AF37]/40 text-sm font-bold text-white hover:border-[#D4AF37]" data-amt="2000">2,000 ETB</button>
+        </div>
+        <input id="customDepositAmount" type="number" placeholder="Or enter custom amount (e.g. 500)" class="w-full mt-2.5 px-3.5 py-2.5 rounded-xl luxury-input text-sm" />
+      </div>
+
+      <!-- Proof Upload (Screenshot OR SMS Text) -->
+      <div>
+        <label class="block text-xs text-[#D4AF37] mb-1">Paste Payment Confirmation SMS Text:</label>
+        <textarea id="depositSmsText" rows="2" placeholder="Paste the SMS confirmation message from Telebirr or your bank here..." class="w-full px-3.5 py-2 rounded-xl luxury-input text-xs"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-xs text-[#D4AF37] mb-1">Or Upload Payment Screenshot:</label>
+        <input id="depositScreenshotInput" type="file" accept="image/*" class="w-full text-xs text-[#C7B996] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#D4AF37] file:text-[#0B0A09]" />
+      </div>
+
+      <button onclick="submitDeposit()" class="w-full py-3.5 rounded-xl gold-gradient text-[#0B0A09] font-bold text-sm shadow-lg">Submit Deposit Proof</button>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTROL DASHBOARD -->
+  <div id="adminDashboard" class="hidden-section max-w-2xl mx-auto p-4 space-y-5">
+    <header class="luxury-card rounded-2xl p-4 flex justify-between items-center">
+      <div>
+        <h2 class="text-base font-bold gold-text">👑 Owner Control Center (Admin Panel)</h2>
+        <p class="text-xs text-[#C7B996]">Manage all customers, deposits, withdrawals, and VIP products</p>
+      </div>
+      <button onclick="exitAdmin()" class="px-3.5 py-2 rounded-xl bg-red-900/50 border border-red-500/40 text-red-200 text-xs font-bold">Exit</button>
+    </header>
+
+    <!-- Admin Navigation Tabs -->
+    <div class="grid grid-cols-4 gap-2 text-xs">
+      <button onclick="switchAdminTab('users')" id="admTabUsers" class="py-2.5 rounded-xl gold-gradient text-[#0B0A09] font-bold">Customers</button>
+      <button onclick="switchAdminTab('deposits')" id="admTabDeposits" class="py-2.5 rounded-xl luxury-card text-[#C7B996] font-bold">Deposits</button>
+      <button onclick="switchAdminTab('withdraws')" id="admTabWithdraws" class="py-2.5 rounded-xl luxury-card text-[#C7B996] font-bold">Withdrawals</button>
+      <button onclick="switchAdminTab('products')" id="admTabProducts" class="py-2.5 rounded-xl luxury-card text-[#C7B996] font-bold">Products & Settings</button>
+    </div>
+
+    <!-- Admin Users List -->
+    <div id="admSecUsers" class="luxury-card rounded-2xl p-4 space-y-3">
+      <h3 class="text-sm font-bold text-[#F3E5AB]">Registered Customers Database (<span id="totalUsersCount">0</span>)</h3>
+      <div id="adminUsersList" class="space-y-3"></div>
+    </div>
+
+    <!-- Admin Deposits Approval -->
+    <div id="admSecDeposits" class="luxury-card rounded-2xl p-4 space-y-3 hidden-section">
+      <h3 class="text-sm font-bold text-[#F3E5AB]">Incoming Deposit Requests</h3>
+      <div id="adminDepositsList" class="space-y-3"></div>
+    </div>
+
+    <!-- Admin Withdrawals Approval -->
+    <div id="admSecWithdraws" class="luxury-card rounded-2xl p-4 space-y-3 hidden-section">
+      <h3 class="text-sm font-bold text-[#F3E5AB]">Customer Withdrawal Requests</h3>
+      <div id="adminWithdrawsList" class="space-y-3"></div>
+    </div>
+
+    <!-- Admin Products & Site Settings Editor -->
+    <div id="admSecProducts" class="space-y-4 hidden-section">
+      <!-- Site Settings -->
+      <div class="luxury-card rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-[#F3E5AB]">Brand & Payment Settings</h3>
+        <div>
+          <label class="block text-xs text-[#D4AF37] mb-1">Perfume Brand Name</label>
+          <input id="setBrandName" type="text" class="w-full px-3 py-2 rounded-lg luxury-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#D4AF37] mb-1">Payment Receiving Account (e.g. Telebirr 09...)</label>
+          <input id="setPaymentAcc" type="text" class="w-full px-3 py-2 rounded-lg luxury-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#D4AF37] mb-1">Admin Password</label>
+          <input id="setAdminPass" type="text" class="w-full px-3 py-2 rounded-lg luxury-input text-sm" />
+        </div>
+        <button onclick="saveSiteSettings()" class="w-full py-2.5 rounded-xl gold-gradient text-[#0B0A09] font-bold text-xs">Save Settings</button>
+      </div>
+
+      <!-- Edit VIP Perfumes -->
+      <div class="luxury-card rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-[#F3E5AB]">Edit VIP Perfumes (Photo, Name, Price & Daily Reward)</h3>
+        <div id="adminProductsEditor" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- INITIAL DATABASE SETUP ---
+    const DB_KEYS = {
+      USERS: 'zowbezow_users_v3',
+      PRODUCTS: 'zowbezow_products_v3',
+      DEPOSITS: 'zowbezow_deposits_v3',
+      WITHDRAWS: 'zowbezow_withdraws_v3',
+      SETTINGS: 'zowbezow_settings_v3',
+      SESSION: 'zowbezow_current_user_v3'
+    };
+
+    const defaultSettings = {
+      brandName: 'ZOWBEZOW',
+      paymentAccount: 'Telebirr: 0911000000 (ZOWBEZOW)',
+      adminPassword: 'admin1234'
+    };
+
+    function makeBottleSVG(label, accent) {
+      return `data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+          <defs>
+            <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="#2B2317"/>
+              <stop offset="100%" stop-color="#0B0A09"/>
+            </radialGradient>
+            <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F3E5AB"/>
+              <stop offset="50%" stop-color="${accent}"/>
+              <stop offset="100%" stop-color="#8C6719"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="300" fill="url(#bg)"/>
+          <rect x="128" y="42" width="44" height="32" rx="6" fill="url(#gold)"/>
+          <rect x="136" y="74" width="28" height="16" fill="#C5A028"/>
+          <rect x="85" y="90" width="130" height="160" rx="22" fill="#161310" stroke="url(#gold)" stroke-width="4"/>
+          <rect x="102" y="115" width="96" height="110" rx="10" fill="#0E0C0A" stroke="${accent}" stroke-width="1.5"/>
+          <text x="150" y="158" fill="#F3E5AB" font-family="serif" font-size="18" font-weight="bold" text-anchor="middle">${label}</text>
+          <text x="150" y="182" fill="${accent}" font-family="sans-serif" font-size="10" letter-spacing="2" text-anchor="middle">ZOWBEZOW</text>
+          <text x="150" y="205" fill="#9E8F72" font-family="serif" font-size="9" text-anchor="middle">100 ML • LUXE</text>
+        </svg>
+      `)}`;
+    }
+
+    const defaultProducts = [
+      { id: 'vip1', tier: 'VIP 1', name: 'Zowbezow Royal Oud', price: 300, dailyReward: 35, duration: 30, image: makeBottleSVG('VIP 1', '#D4AF37') },
+      { id: 'vip2', tier: 'VIP 2', name: 'Zowbezow Velvet Amber', price: 700, dailyReward: 85, duration: 30, image: makeBottleSVG('VIP 2', '#E5C158') },
+      { id: 'vip3', tier: 'VIP 3', name: 'Zowbezow Saffron Noir', price: 1000, dailyReward: 130, duration: 30, image: makeBottleSVG('VIP 3', '#F3E5AB') },
+      { id: 'vip4', tier: 'VIP 4', name: 'Zowbezow Diamond Gold', price: 2000, dailyReward: 280, duration: 30, image: makeBottleSVG('VIP 4', '#FFD700') }
+    ];
+
+    function initDB() {
+      if (!localStorage.getItem(DB_KEYS.SETTINGS)) localStorage.setItem(DB_KEYS.SETTINGS, JSON.stringify(defaultSettings));
+      if (!localStorage.getItem(DB_KEYS.PRODUCTS)) localStorage.setItem(DB_KEYS.PRODUCTS, JSON.stringify(defaultProducts));
+      if (!localStorage.getItem(DB_KEYS.USERS)) localStorage.setItem(DB_KEYS.USERS, JSON.stringify([]));
+      if (!localStorage.getItem(DB_KEYS.DEPOSITS)) localStorage.setItem(DB_KEYS.DEPOSITS, JSON.stringify([]));
+      if (!localStorage.getItem(DB_KEYS.WITHDRAWS)) localStorage.setItem(DB_KEYS.WITHDRAWS, JSON.stringify([]));
+    }
+
+    const getSettings = () => JSON.parse(localStorage.getItem(DB_KEYS.SETTINGS));
+    const getUsers = () => JSON.parse(localStorage.getItem(DB_KEYS.USERS));
+    const saveUsers = (u) => localStorage.setItem(DB_KEYS.USERS, JSON.stringify(u));
+    const getProducts = () => JSON.parse(localStorage.getItem(DB_KEYS.PRODUCTS));
+    const saveProducts = (p) => localStorage.setItem(DB_KEYS.PRODUCTS, JSON.stringify(p));
+    const getDeposits = () => JSON.parse(localStorage.getItem(DB_KEYS.DEPOSITS));
+    const saveDeposits = (d) => localStorage.setItem(DB_KEYS.DEPOSITS, JSON.stringify(d));
+    const getWithdraws = () => JSON.parse(localStorage.getItem(DB_KEYS.WITHDRAWS));
+    const saveWithdraws = (w) => localStorage.setItem(DB_KEYS.WITHDRAWS, JSON.stringify(w));
+
+    // Secret 5-tap trigger on Brand Logo to reveal Admin Login
+    let logoTapCount = 0;
+    document.getElementById('brandLogoTrigger').addEventListener('click', () => {
+      logoTapCount++;
+      if (logoTapCount >= 5) {
+        document.getElementById('adminLoginBox').classList.remove('hidden-section');
+        logoTapCount = 0;
+      }
+    });
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden-section', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden-section', isLogin);
+      document.getElementById('tabLogin').className = isLogin
+        ? 'py-2.5 rounded-lg text-sm font-semibold gold-gradient text-[#0B0A09]'
+        : 'py-2.5 rounded-lg text-sm font-semibold text-[#C7B996]';
+      document.getElementById('tabRegister').className = !isLogin
+        ? 'py-2.5 rounded-lg text-sm font-semibold gold-gradient text-[#0B0A09]'
+        : 'py-2.5 rounded-lg text-sm font-semibold text-[#C7B996]';
+    }
+
+    // Strict Validation: username >= 6 lowercase letters only, password >= 6 digits only
+    // Every new user starts with 50 ETB welcome balance!
+    function handleRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById('regUsername').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const password = document.getElementById('regPassword').value.trim();
+      const referCode = document.getElementById('regReferCode').value.trim();
+      const err = document.getElementById('regError');
+
+      if (!/^[a-z]{6,}$/.test(username)) {
+        err.textContent = 'Error: Username must be at least 6 lowercase English letters (a-z) only (no capitals or numbers).';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (!/^\d{6,}$/.test(password)) {
+        err.textContent = 'Error: Password must be at least 6 digits (0-9) only.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.username === username || u.phone === phone)) {
+        err.textContent = 'This username or phone number is already registered.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const newUser = {
+        id: 'USR-' + Date.now(),
+        username,
+        phone,
+        password,
+        balance: 50, // 50 ETB Welcome Bonus reflected immediately in wallet
+        ownedVip: [],
+        referredBy: referCode || null,
+        lastClaimDate: null,
+        createdAt: new Date().toLocaleDateString()
+      };
+
+      users.push(newUser);
+      saveUsers(users);
+      localStorage.setItem(DB_KEYS.SESSION, newUser.id);
+      err.classList.add('hidden');
+      loadCustomerApp(true);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('loginIdentifier').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const err = document.getElementById('loginError');
+
+      const users = getUsers();
+      const user = users.find(u => (u.username === identifier || u.phone === identifier) && u.password === password);
+      if (!user) {
+        err.textContent = 'Invalid username/phone or password.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      localStorage.setItem(DB_KEYS.SESSION, user.id);
+      loadCustomerApp(true);
+    }
+
+    function closeChannelModal() {
+      document.getElementById('channelJoinModal').classList.add('hidden-section');
+    }
+
+    function handleAdminLogin() {
+      const pass = document.getElementById('adminPassInput').value.trim();
+      const settings = getSettings();
+      const err = document.getElementById('adminLoginError');
+      if (pass === settings.adminPassword) {
+        err.classList.add('hidden');
+        document.getElementById('authScreen').classList.add('hidden-section');
+        document.getElementById('mainApp').classList.add('hidden-section');
+        document.getElementById('adminDashboard').classList.remove('hidden-section');
+        renderAdminDashboard();
+      } else {
+        err.textContent = 'Incorrect Admin Password!';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function exitAdmin() {
+      document.getElementById('adminDashboard').classList.add('hidden-section');
+      document.getElementById('authScreen').classList.remove('hidden-section');
+    }
+
+    function getCurrentUser() {
+      const uid = localStorage.getItem(DB_KEYS.SESSION);
+      if (!uid) return null;
+      return getUsers().find(u => u.id === uid) || null;
+    }
+
+    function updateCurrentUser(updated) {
+      const users = getUsers().map(u => u.id === updated.id ? updated : u);
+      saveUsers(users);
+    }
+
+    function applyBranding() {
+      const s = getSettings();
+      document.title = `${s.brandName} | Luxury Perfume Commerce`;
+      document.getElementById('authBrandName').textContent = s.brandName;
+      document.getElementById('headerBrandName').textContent = s.brandName;
+      document.getElementById('welcomeBrandSpan').textContent = s.brandName;
+      document.getElementById('popupBrandName').textContent = s.brandName;
+      document.getElementById('headerLogoInitial').textContent = (s.brandName[0] || 'Z').toUpperCase();
+      document.getElementById('displayPaymentAccount').textContent = s.paymentAccount;
+    }
+
+    function loadCustomerApp(showChannelPrompt = false) {
+      const user = getCurrentUser();
+      if (!user) return;
+      applyBranding();
+
+      document.getElementById('authScreen').classList.add('hidden-section');
+      document.getElementById('adminDashboard').classList.add('hidden-section');
+      document.getElementById('mainApp').classList.remove('hidden-section');
+
+      if (showChannelPrompt) {
+        document.getElementById('channelJoinModal').classList.remove('hidden-section');
+      }
+
+      const dailyTotal = user.ownedVip.reduce((sum, item) => sum + Number(item.dailyReward), 0);
+      document.getElementById('headerUsername').textContent = user.username;
+      document.getElementById('homeBalance').textContent = user.balance;
+      document.getElementById('homeDailyReward').textContent = dailyTotal;
+      document.getElementById('marketBalance').textContent = user.balance;
+      document.getElementById('withdrawBalance').textContent = user.balance;
+      document.getElementById('profUsername').textContent = user.username;
+      document.getElementById('profPhone').textContent = user.phone;
+      document.getElementById('profAvatar').textContent = user.username[0].toUpperCase();
+      document.getElementById('profBalance').textContent = user.balance;
+      document.getElementById('profActiveCount').textContent = user.ownedVip.length;
+      document.getElementById('userReferCode').textContent = user.username.toUpperCase() + '-VIP';
+
+      renderProducts();
+      renderUserWithdraws();
+    }
+
+    function renderProducts() {
+      const products = getProducts();
+      const homeList = document.getElementById('homeFeaturedList');
+      const marketList = document.getElementById('marketProductsList');
+
+      homeList.innerHTML = products.slice(0, 2).map(p => `
+        <div class="luxury-card rounded-xl p-3 flex flex-col">
+          <img src="${p.image}" class="w-full h-28 object-cover rounded-lg mb-2 border border-[#D4AF37]/20" />
+          <span class="text-[10px] font-bold text-[#D4AF37]">${p.tier}</span>
+          <h4 class="text-xs font-bold text-white truncate">${p.name}</h4>
+          <p class="text-xs text-[#F3E5AB] font-bold mt-1">${p.price} ETB</p>
+          <p class="text-[10px] text-emerald-400">+${p.dailyReward} ETB / day</p>
+        </div>
+      `).join('');
+
+      marketList.innerHTML = products.map(p => `
+        <div class="luxury-card rounded-2xl p-4 flex gap-3.5 items-center">
+          <img src="${p.image}" class="w-24 h-24 rounded-xl object-cover border border-[#D4AF37]/30 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#D4AF37]/20 text-[#F3E5AB]">${p.tier}</span>
+              <span class="text-xs text-[#A89878]">${p.duration} Days</span>
+            </div>
+            <h4 class="text-sm font-bold text-white mt-1 truncate">${p.name}</h4>
+            <p class="text-xs text-emerald-400 mt-0.5">Daily Profit: <b>+${p.dailyReward} ETB / day</b></p>
+            <div class="mt-2.5 flex items-center justify-between">
+              <span class="text-sm font-extrabold gold-text">${p.price} ETB</span>
+              <button onclick="buyPerfume('${p.id}')" class="px-4 py-1.5 rounded-lg gold-gradient text-[#0B0A09] font-bold text-xs">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function buyPerfume(productId) {
+      const user = getCurrentUser();
+      const product = getProducts().find(p => p.id === productId);
+      if (!user || !product) return;
+
+      if (user.balance < product.price) {
+        alert('Insufficient wallet balance! Please deposit funds first.');
+        openDepositModal();
+        return;
+      }
+
+      user.balance -= Number(product.price);
+      user.ownedVip.push({
+        productId: product.id,
+        tier: product.tier,
+        name: product.name,
+        dailyReward: Number(product.dailyReward),
+        boughtAt: new Date().toLocaleDateString()
+      });
+      updateCurrentUser(user);
+      alert(`Congratulations! You have successfully purchased ${product.tier} (${product.name}).`);
+      loadCustomerApp(false);
+    }
+
+    function claimDailyReward() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const dailyTotal = user.ownedVip.reduce((sum, item) => sum + Number(item.dailyReward), 0);
+      if (dailyTotal <= 0) {
+        alert('You have not purchased any VIP perfume yet. Visit the Market tab to buy one.');
+        switchTab('market');
+        return;
+      }
+      const today = new Date().toDateString();
+      if (user.lastClaimDate === today) {
+        alert('You have already claimed today\'s daily reward! Come back tomorrow.');
+        return;
+      }
+      user.balance += dailyTotal;
+      user.lastClaimDate = today;
+      updateCurrentUser(user);
+      alert(`Today's profit of ${dailyTotal} ETB has been added to your wallet!`);
+      loadCustomerApp(false);
+    }
+
+    // Deposit Modal Logic
+    let selectedDepAmt = 300;
+    function openDepositModal() {
+      document.getElementById('depositModal').classList.remove('hidden-section');
+      selectDepositAmount(300);
+    }
+    function closeDepositModal() {
+      document.getElementById('depositModal').classList.add('hidden-section');
+    }
+    function selectDepositAmount(amt) {
+      selectedDepAmt = amt;
+      document.getElementById('customDepositAmount').value = amt;
+      document.querySelectorAll('.dep-amt-btn').forEach(btn => {
+        const active = Number(btn.dataset.amt) === amt;
+        btn.className = active
+          ? 'dep-amt-btn py-2.5 rounded-xl gold-gradient text-[#0B0A09] text-sm font-bold'
+          : 'dep-amt-btn py-2.5 rounded-xl border border-[#D4AF37]/40 text-sm font-bold text-white';
+      });
+    }
+
+    function submitDeposit() {
+      const user = getCurrentUser();
+      const amount = Number(document.getElementById('customDepositAmount').value || selectedDepAmt);
+      const smsText = document.getElementById('depositSmsText').value.trim();
+      const fileInput = document.getElementById('depositScreenshotInput');
+
+      if (!amount || amount < 100) {
+        alert('Please enter a valid deposit amount.');
+        return;
+      }
+      if (!smsText && (!fileInput.files || fileInput.files.length === 0)) {
+        alert('Please paste the payment SMS confirmation or upload a screenshot.');
+        return;
+      }
+
+      const saveRecord = (screenshotData) => {
+        const deposits = getDeposits();
+        deposits.unshift({
+          id: 'DEP-' + Date.now(),
+          userId: user.id,
+          username: user.username,
+          phone: user.phone,
+          amount,
+          smsText,
+          screenshot: screenshotData,
+          status: 'Pending',
+          date: new Date().toLocaleString()
+        });
+        saveDeposits(deposits);
+        document.getElementById('depositSmsText').value = '';
+        fileInput.value = '';
+        closeDepositModal();
+        alert('Your deposit proof has been sent to Admin! Once verified, your wallet will be credited shortly.');
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => saveRecord(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        saveRecord(null);
+      }
+    }
+
+    // Strict Withdrawal Restriction:
+    // 1. Minimum withdrawal is 200 ETB.
+    // 2. If user has <= 100 ETB, or if withdrawing leaves less than 100 ETB in wallet, block full withdrawal!
+    function handleWithdraw(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const method = document.getElementById('wdMethod').value;
+      const account = document.getElementById('wdAccount').value.trim();
+      const fullName = document.getElementById('wdFullName').value.trim();
+      const amount = Number(document.getElementById('wdAmount').value);
+
+      if (user.balance <= 100) {
+        alert('Withdrawal Restricted: You cannot withdraw when your wallet balance is 100 ETB or less. A minimum reserve of 100 ETB must remain in your wallet.');
+        return;
+      }
+      if (amount < 200) {
+        alert('Minimum withdrawal amount is 200 ETB.');
+        return;
+      }
+      if ((user.balance - amount) < 100) {
+        const maxAllowed = Math.max(0, user.balance - 100);
+        alert(`Withdrawal Restricted: You cannot withdraw your full balance. At least 100 ETB must remain in your wallet. Maximum you can withdraw right now is ${maxAllowed} ETB.`);
+        return;
+      }
+
+      user.balance -= amount;
+      updateCurrentUser(user);
+
+      const withdraws = getWithdraws();
+      withdraws.unshift({
+        id: 'WD-' + Date.now(),
+        userId: user.id,
+        username: user.username,
+        method,
+        account,
+        fullName,
+        amount,
+        status: 'Pending',
+        date: new Date().toLocaleString()
+      });
+      saveWithdraws(withdraws);
+      e.target.reset();
+      alert('Your withdrawal request has been submitted!');
+      loadCustomerApp(false);
+    }
+
+    function renderUserWithdraws() {
+      const user = getCurrentUser();
+      const list = getWithdraws().filter(w => w.userId === user.id);
+      const container = document.getElementById('userWithdrawHistory');
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-[#8E7F63]">No withdrawal history yet.</p>';
+        return;
+      }
+      container.innerHTML = list.map(w => `
+        <div class="bg-[#0D0B0A] p-2.5 rounded-lg border border-[#D4AF37]/15 flex justify-between items-center">
+          <div>
+            <p class="font-bold text-white">${w.amount} ETB (${w.method})</p>
+            <p class="text-[10px] text-[#9E8F72]">${w.date}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold ${w.status === 'Paid' ? 'bg-emerald-900 text-emerald-300' : 'bg-amber-900/60 text-amber-300'}">${w.status}</span>
+        </div>
+      `).join('');
+    }
+
+    function copyReferral() {
+      const code = document.getElementById('userReferCode').textContent;
+      navigator.clipboard?.writeText(code);
+      alert('Referral code copied: ' + code);
+    }
+
+    function switchTab(tab) {
+      ['home', 'market', 'refer', 'withdraw', 'profile'].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById('sec' + cap).classList.toggle('hidden-section', t !== tab);
+        document.getElementById('nav' + cap).className = t === tab
+          ? 'flex flex-col items-center gap-1 text-[#D4AF37] font-bold'
+          : 'flex flex-col items-center gap-1 text-[#9E8F72]';
+      });
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(DB_KEYS.SESSION);
+      document.getElementById('mainApp').classList.add('hidden-section');
+      document.getElementById('authScreen').classList.remove('hidden-section');
+    }
+
+    // --- ADMIN DASHBOARD FUNCTIONS ---
+    function switchAdminTab(tab) {
+      ['users', 'deposits', 'withdraws', 'products'].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById('admSec' + cap).classList.toggle('hidden-section', t !== tab);
+        document.getElementById('admTab' + cap).className = t === tab
+          ? 'py-2.5 rounded-xl gold-gradient text-[#0B0A09] font-bold'
+          : 'py-2.5 rounded-xl luxury-card text-[#C7B996] font-bold';
+      });
+    }
+
+    function renderAdminDashboard() {
+      const users = getUsers();
+      const deposits = getDeposits();
+      const withdraws = getWithdraws();
+      const products = getProducts();
+      const settings = getSettings();
+
+      document.getElementById('totalUsersCount').textContent = users.length;
+      document.getElementById('adminUsersList').innerHTML = users.length === 0
+        ? '<p class="text-xs text-[#9E8F72]">No customers registered yet.</p>'
+        : users.map(u => `
+          <div class="bg-[#0D0B0A] p-3 rounded-xl border border-[#D4AF37]/25 space-y-2">
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="text-sm font-bold text-white">${u.username} <span class="text-xs text-[#D4AF37]">(${u.phone})</span></p>
+                <p class="text-[11px] text-[#9E8F72]">Password: ${u.password} | Active VIPs: ${u.ownedVip.length}</p>
+              </div>
+              <span class="text-sm font-bold text-emerald-400">${u.balance} ETB</span>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="adminAdjustBalance('${u.id}', 100)" class="px-2.5 py-1 rounded bg-emerald-800 text-white text-[11px]">+100 ETB</button>
+              <button onclick="adminAdjustBalance('${u.id}', -100)" class="px-2.5 py-1 rounded bg-amber-800 text-white text-[11px]">-100 ETB</button>
+              <button onclick="adminDeleteUser('${u.id}')" class="px-2.5 py-1 rounded bg-red-900 text-red-200 text-[11px] ml-auto">Delete</button>
+            </div>
+          </div>
+        `).join('');
+
+      document.getElementById('adminDepositsList').innerHTML = deposits.length === 0
+        ? '<p class="text-xs text-[#9E8F72]">No deposit requests yet.</p>'
+        : deposits.map(d => `
+          <div class="bg-[#0D0B0A] p-3 rounded-xl border border-[#D4AF37]/25 space-y-2">
+            <div class="flex justify-between">
+              <span class="text-xs font-bold text-white">${d.username} (${d.phone})</span>
+              <span class="text-sm font-bold gold-text">${d.amount} ETB</span>
+            </div>
+            ${d.smsText ? `<p class="text-[11px] bg-[#161310] p-2 rounded text-[#C7B996]">SMS: ${d.smsText}</p>` : ''}
+            ${d.screenshot ? `<img src="${d.screenshot}" class="w-full max-h-40 object-contain rounded border border-[#D4AF37]/30" />` : ''}
+            <div class="flex justify-between items-center pt-1">
+              <span class="text-[11px] text-[#9E8F72]">Status: <b>${d.status}</b></span>
+              ${d.status === 'Pending' ? `
+                <button onclick="approveDeposit('${d.id}')" class="px-3 py-1.5 rounded-lg gold-gradient text-[#0B0A09] font-bold text-xs">Approve</button>
+              ` : '<span class="text-xs text-emerald-400">✓ Approved</span>'}
+            </div>
+          </div>
+        `).join('');
+
+      document.getElementById('adminWithdrawsList').innerHTML = withdraws.length === 0
+        ? '<p class="text-xs text-[#9E8F72]">No withdrawal requests yet.</p>'
+        : withdraws.map(w => `
+          <div class="bg-[#0D0B0A] p-3 rounded-xl border border-[#D4AF37]/25 space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-xs font-bold text-white">${w.username} - ${w.fullName}</span>
+              <span class="text-sm font-bold text-amber-400">${w.amount} ETB</span>
+            </div>
+            <p class="text-xs text-[#C7B996]">${w.method}: <b>${w.account}</b></p>
+            <div class="flex justify-between items-center pt-1">
+              <span class="text-[11px] text-[#9E8F72]">${w.date}</span>
+              ${w.status === 'Pending' ? `
+                <button onclick="approveWithdraw('${w.id}')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">Mark Paid</button>
+              ` : '<span class="text-xs text-emerald-400">✓ Paid</span>'}
+            </div>
+          </div>
+        `).join('');
+
+      document.getElementById('setBrandName').value = settings.brandName;
+      document.getElementById('setPaymentAcc').value = settings.paymentAccount;
+      document.getElementById('setAdminPass').value = settings.adminPassword;
+
+      document.getElementById('adminProductsEditor').innerHTML = products.map((p, idx) => `
+        <div class="bg-[#0D0B0A] p-3 rounded-xl border border-[#D4AF37]/25 space-y-2">
+          <div class="flex items-center gap-3">
+            <img src="${p.image}" class="w-14 h-14 rounded-lg object-cover border border-[#D4AF37]/30" />
+            <div class="flex-1">
+              <p class="text-xs font-bold text-[#D4AF37]">${p.tier}</p>
+              <input id="prodName_${idx}" value="${p.name}" class="w-full mt-1 px-2.5 py-1 rounded luxury-input text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-[#9E8F72]">Price (ETB)</label>
+              <input id="prodPrice_${idx}" type="number" value="${p.price}" class="w-full px-2.5 py-1 rounded luxury-input text-xs" />
+            </div>
+            <div>
+              <label class="text-[10px] text-[#9E8F72]">Daily Profit (ETB)</label>
+              <input id="prodReward_${idx}" type="number" value="${p.dailyReward}" class="w-full px-2.5 py-1 rounded luxury-input text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[10px] text-[#9E8F72]">Change Image (Optional)</label>
+            <input type="file" accept="image/*" onchange="updateProductImage(event, ${idx})" class="w-full text-[11px] text-[#C7B996]" />
+          </div>
+          <button onclick="saveProductEdit(${idx})" class="w-full py-1.5 rounded-lg gold-gradient text-[#0B0A09] font-bold text-xs">Save Changes</button>
+        </div>
+      `).join('');
+    }
+
+    function adminAdjustBalance(userId, delta) {
+      const users = getUsers().map(u => {
+        if (u.id === userId) u.balance = Math.max(0, Number(u.balance) + delta);
+        return u;
+      });
+      saveUsers(users);
+      renderAdminDashboard();
+    }
+
+    function adminDeleteUser(userId) {
+      if (!confirm('Are you sure you want to delete this customer from the database?')) return;
+      saveUsers(getUsers().filter(u => u.id !== userId));
+      renderAdminDashboard();
+    }
+
+    function approveDeposit(depId) {
+      const deposits = getDeposits();
+      const dep = deposits.find(d => d.id === depId);
+      if (!dep || dep.status !== 'Pending') return;
+
+      dep.status = 'Approved';
+      saveDeposits(deposits);
+
+      const users = getUsers().map(u => {
+        if (u.id === dep.userId) u.balance = Number(u.balance) + Number(dep.amount);
+        return u;
+      });
+      saveUsers(users);
+      alert(`Approved ${dep.amount} ETB for ${dep.username}!`);
+      renderAdminDashboard();
+    }
+
+    function approveWithdraw(wdId) {
+      const withdraws = getWithdraws().map(w => {
+        if (w.id === wdId) w.status = 'Paid';
+        return w;
+      });
+      saveWithdraws(withdraws);
+      renderAdminDashboard();
+    }
+
+    function saveSiteSettings() {
+      const updated = {
+        brandName: document.getElementById('setBrandName').value.trim() || 'ZOWBEZOW',
+        paymentAccount: document.getElementById('setPaymentAcc').value.trim(),
+        adminPassword: document.getElementById('setAdminPass').value.trim() || 'admin1234'
+      };
+      localStorage.setItem(DB_KEYS.SETTINGS, JSON.stringify(updated));
+      applyBranding();
+      alert('Brand & payment settings saved successfully!');
+    }
+
+    function updateProductImage(event, idx) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const products = getProducts();
+        products[idx].image = e.target.result;
+        saveProducts(products);
+        renderAdminDashboard();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProductEdit(idx) {
+      const products = getProducts();
+      products[idx].name = document.getElementById(`prodName_${idx}`).value.trim();
+      products[idx].price = Number(document.getElementById(`prodPrice_${idx}`).value);
+      products[idx].dailyReward = Number(document.getElementById(`prodReward_${idx}`).value);
+      saveProducts(products);
+      alert(`${products[idx].tier} updated successfully!`);
+      renderAdminDashboard();
+    }
+
+    // Initialize on load
+    initDB();
+    applyBranding();
+    if (getCurrentUser()) {
+      loadCustomerApp(false);
+    }
+  </script>
+</body>
+</html>
